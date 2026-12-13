@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow Harbour Coffee, a Dublin roastery (concept)</title>
+<meta name="description" content="Concept landing page for a Dublin coffee roaster. Scroll to follow one bean from the farm to your cup.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#coffees">Skip the journey</a>
+<header class="nav">
+  <a class="brand" href="#top">Slow Harbour</a>
+  <nav aria-label="Main">
+    <a href="#journey">The journey</a>
+    <a href="#coffees">Coffees</a>
+    <a class="pill" href="#visit">Visit</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="journey" id="journey" aria-label="From farm to cup">
+  <div class="pin">
+    <svg class="world" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle class="sun" cx="800" cy="250" r="70"/>
+      <path class="hill far" d="M-900 700 Q-300 430 300 640 T1400 600 T2600 660 T3900 590 T5000 650 T6200 600 V3000 H-900Z"/>
+      <path class="sea" d="M1950 690 H3080 V3000 H1950Z"/>
+      <path class="hill" d="M-900 720 Q-200 640 500 735 Q1000 700 1500 730 Q1800 715 1990 745 V3000 H-900Z"/>
+      <path class="hill city" d="M3040 740 Q3200 715 3500 730 T4500 725 T6200 720 V3000 H3040Z"/>
+
+      <!-- 1. the farm -->
+      <g transform="translate(500 730)">
+        <path class="trunk" d="M-190 0 C-185 -110 -170 -200 -140 -270 M160 0 C170 -90 150 -170 175 -240"/>
+        <g class="leaf">
+          <ellipse cx="-190" cy="-230" rx="70" ry="28" transform="rotate(-25 -190 -230)"/>
+          <ellipse cx="-95" cy="-250" rx="70" ry="28" transform="rotate(20 -95 -250)"/>
+          <ellipse cx="-220" cy="-150" rx="62" ry="24" transform="rotate(15 -220 -150)"/>
+          <ellipse cx="-120" cy="-160" rx="66" ry="26" transform="rotate(-18 -120 -160)"/>
+          <ellipse cx="130" cy="-215" rx="66" ry="26" transform="rotate(-20 130 -215)"/>
+          <ellipse cx="225" cy="-200" rx="60" ry="24" transform="rotate(24 225 -200)"/>
+          <ellipse cx="135" cy="-120" rx="58" ry="22" transform="rotate(18 135 -120)"/>
+        </g>
+        <g class="cherry">
+          <circle cx="-168" cy="-192" r="13"/><circle cx="-148" cy="-206" r="13"/><circle cx="-146" cy="-184" r="13"/>
+          <circle cx="-175" cy="-105" r="12"/><circle cx="-155" cy="-94" r="12"/>
+          <circle cx="166" cy="-170" r="13"/><circle cx="185" cy="-155" r="13"/><circle cx="162" cy="-148" r="12"/>
+        </g>
+      </g>
+
+      <!-- 2. drying beds -->
+      <g transform="translate(1500 725)">
+        <path class="line" d="M-250 0 V-70 M-10 0 V-70 M30 0 V-130 M260 0 V-130"/>
+        <rect class="wood" x="-270" y="-86" width="280" height="18" rx="4"/>
+        <rect class="wood" x="10" y="-146" width="270" height="18" rx="4"/>
+        <path class="parch" d="M-255 -86 Q-190 -128 -130 -92 Q-70 -124 -5 -86Z M25 -146 Q90 -186 145 -152 Q205 -184 265 -146Z"/>
+      </g>
+
+      <!-- 3. the crossing -->
+      <g transform="translate(2500 690)"><g class="boat">
+        <path class="ink" d="M-210 -40 H220 L170 40 H-160Z"/>
+        <rect class="sack" x="-130" y="-105" width="80" height="65" rx="18"/>
+        <rect class="sack" x="-42" y="-105" width="80" height="65" rx="18"/>
+        <rect class="sack" x="-86" y="-165" width="80" height="62" rx="18"/>
+        <rect class="wood" x="90" y="-130" width="80" height="90" rx="6"/>
+        <rect class="cream" x="108" y="-112" width="44" height="26" rx="3"/>
+      </g>
+      <path class="wave" d="M-480 45 q40 -18 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+      <path class="wave" d="M-440 95 q40 -18 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+      </g>
+
+      <!-- 4. the roastery in Dublin -->
+      <g transform="translate(3500 730)">
+        <path class="brick" d="M-290 0 V-260 L-190 -330 L-90 -260 V0Z"/>
+        <g class="cream"><rect x="-250" y="-220" width="50" height="70" rx="25"/><rect x="-180" y="-220" width="50" height="70" rx="25"/><rect x="-218" y="-90" width="56" height="90" rx="28"/></g>
+        <rect class="ink" x="10" y="-60" width="24" height="60"/><rect class="ink" x="190" y="-60" width="24" height="60"/>
+        <circle class="ink" cx="110" cy="-145" r="112"/>
+        <circle class="copper" cx="110" cy="-145" r="80"/>
+        <g class="drum"><path class="spoke" d="M110 -215 V-75 M40 -145 H180 M62 -193 L158 -97 M158 -193 L62 -97"/></g>
+        <circle class="ink" cx="110" cy="-145" r="18"/>
+        <path class="ink" d="M75 -252 L40 -335 H180 L145 -252Z"/>
+        <path class="steam" d="M250 -200 c30 -40 -30 -70 0 -115 s-10 -70 15 -105"/>
+      </g>
+
+      <!-- 5. the cup -->
+      <g transform="translate(4500 725)">
+        <rect class="wood" x="-280" y="0" width="560" height="26" rx="6"/>
+        <ellipse class="cream" cx="0" cy="-8" rx="170" ry="20"/>
+        <path class="line thick" d="M112 -150 c85 -10 85 90 -12 90"/>
+        <path class="cream" d="M-120 -180 H120 C118 -70 80 -14 0 -14 S-118 -70 -120 -180Z"/>
+        <ellipse class="brew" cx="0" cy="-180" rx="120" ry="17"/>
+        <path class="steam" d="M-45 -215 c25 -35 -25 -60 0 -100 M5 -225 c30 -40 -30 -75 0 -125 M55 -215 c25 -35 -25 -60 0 -100"/>
+      </g>
+
+      <path class="ghost" d="M500 560 C800 380 1150 480 1500 530 S2150 330 2500 420 S3200 700 3610 585 S4250 330 4500 537"/>
+      <path class="route" pathLength="1" d="M500 560 C800 380 1150 480 1500 530 S2150 330 2500 420 S3200 700 3610 585 S4250 330 4500 537"/>
+      <g class="bean">
+        <ellipse rx="26" ry="34"/>
+        <path d="M2 -30 C-16 -10 16 10 -2 30"/>
+      </g>
+    </svg>
+
+    <ol class="steps">
+      <li>
+        <p class="eyebrow">A Dublin coffee roastery</p>
+        <h1>Follow one bean <em>home</em></h1>
+        <p>It starts as a seed inside a red cherry, picked by hand on a hillside farm. Scroll, and travel with it.</p>
+        <p class="cue">Scroll to begin</p>
+      </li>
+      <li>
+        <p class="eyebrow">Drying</p>
+        <h2>Two weeks in the sun</h2>
+        <p>Washed, spread on raised beds and turned by hand until only about 11% of it is water.</p>
+      </li>
+      <li>
+        <p class="eyebrow">The crossing</p>
+        <h2>Still green, bound for Dublin</h2>
+        <p>Packed in jute sacks and shipped by sea. Green coffee keeps its character for months if it stays cool and dry.</p>
+      </li>
+      <li>
+        <p class="eyebrow">Roasting</p>
+        <h2>First crack, near <em>196°C</em></h2>
+        <p>The bean swells, pops and turns brown. We stop when it tastes of where it came from, before it tastes of the roaster.</p>
+      </li>
+      <li>
+        <p class="eyebrow">Your cup</p>
+        <h2>Fifteen grams, three minutes</h2>
+        <p>Ground fresh, poured slowly over 250 ml of water. The long way round, finished at your kitchen table.</p>
+      </li>
+    </ol>
+    <div class="meter" aria-hidden="true"><span>Farm</span><i><b></b></i><span>Cup</span></div>
+  </div>
+</section>
+
+<section class="block" id="coffees" aria-labelledby="coffees-title">
+  <h2 id="coffees-title" data-reveal>Three coffees on the <em>shelf</em></h2>
+  <p class="lead" data-reveal>Sample range for this concept. Names and tasting notes are placeholders.</p>
+  <ul class="cards">
+    <li data-reveal style="--i:0"><span class="dot" style="--c:#b4552d"></span><h3>Morning Quay</h3><p>Filter roast. Red apple, honey, black tea.</p><small>Washed · 250 g</small></li>
+    <li data-reveal style="--i:1"><span class="dot" style="--c:#7a4a2a"></span><h3>Long Evening</h3><p>Espresso roast. Dark chocolate, hazelnut, fig.</p><small>Natural · 250 g</small></li>
+    <li data-reveal style="--i:2"><span class="dot" style="--c:#3f2a1d"></span><h3>Night Tide</h3><p>Decaf. Cocoa, caramel, orange peel.</p><small>Sugarcane decaf · 250 g</small></li>
+  </ul>
+</section>
+
+<section class="block brew" aria-labelledby="brew-title">
+  <h2 id="brew-title" data-reveal>Brew it <em>slowly</em></h2>
+  <ol>
+    <li data-reveal style="--i:0"><b>15 g</b><span>Grind medium-fine, like table salt.</span></li>
+    <li data-reveal style="--i:1"><b>45 ml</b><span>Wet the grounds and wait 30 seconds.</span></li>
+    <li data-reveal style="--i:2"><b>250 ml</b><span>Pour in slow circles, water just off the boil.</span></li>
+    <li data-reveal style="--i:3"><b>3:00</b><span>Let it drain, then sit down with it.</span></li>
+  </ol>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="visit-title">
+  <h2 id="visit-title" data-reveal>Come and smell it <em>roasting</em></h2>
+  <dl data-reveal>
+    <div><dt>Where</dt><dd>Street address to be added, Dublin</dd></div>
+    <div><dt>When</dt><dd>Opening hours to be added</dd></div>
+    <div><dt>Contact</dt><dd>Email to be added</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer>
+  <p class="word">Slow Harbour</p>
+  <p>Concept demo by CoreWebLabs. Slow Harbour is an invented roaster.</p>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
