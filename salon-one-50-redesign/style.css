@@ -227,3 +227,13 @@ address{font-style:normal;margin-top:28px}
 .hero h1 em{display:inline-block;padding-right:.04em;background:linear-gradient(var(--champagne),var(--champagne)) left bottom/100% 2px no-repeat}
 .word{display:inline-block;white-space:nowrap;overflow:clip;padding:.04em .14em .22em;margin:-.04em -.14em -.22em;vertical-align:top}
 .char{display:inline-block;transform-origin:left bottom}
+
+/* Hero background: drifting warm light behind the photograph */
+.hero{background:var(--ivory)}
+.hero__media{mix-blend-mode:multiply}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-2;width:75vmax;aspect-ratio:1;border-radius:50%;pointer-events:none}
+.hero::before{top:-30vmax;right:-15vmax;background:radial-gradient(closest-side,rgb(214 170 105/.75),rgb(214 170 105/0));animation:glow-a 14s ease-in-out infinite alternate}
+.hero::after{bottom:-40vmax;left:5vw;background:radial-gradient(closest-side,rgb(196 132 112/.55),rgb(196 132 112/0));animation:glow-b 18s ease-in-out infinite alternate}
+@keyframes glow-a{to{transform:translate(-28vw,18vh) scale(1.2)}}
+@keyframes glow-b{to{transform:translate(32vw,-16vh) scale(.85)}}
+@media (prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}}
