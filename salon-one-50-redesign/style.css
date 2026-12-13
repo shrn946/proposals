@@ -224,3 +224,6 @@ address{font-style:normal;margin-top:28px}
 .about__title h2{max-width:18ch}
 .about__photo{margin-top:0;align-self:start}
 .about__photo img{clip-path:inset(2.5% 0 0 2.5%)}
+.hero h1 em{display:inline-block;padding-right:.04em;background:linear-gradient(var(--champagne),var(--champagne)) left bottom/100% 2px no-repeat}
+.word{display:inline-block;white-space:nowrap;overflow:clip;padding:.04em .14em .22em;margin:-.04em -.14em -.22em;vertical-align:top}
+.char{display:inline-block;transform-origin:left bottom}

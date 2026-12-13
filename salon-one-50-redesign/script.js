@@ -59,7 +59,34 @@
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.from('.hero__copy > *', { y: 28, opacity: 0, duration: .9, stagger: .1, ease: 'power3.out' });
+    // Hero text: letters rise out of a mask, then a line draws under "beautiful"
+    const title = document.querySelector('.hero h1');
+    const original = title.innerHTML;
+    title.setAttribute('aria-label', title.textContent);
+    const split = node => [...node.childNodes].forEach(child => {
+      if (child.nodeType !== 3) return split(child);
+      const parts = document.createDocumentFragment();
+      child.textContent.split(/(\s+)/).filter(Boolean).forEach(text => {
+        if (!text.trim()) return parts.append(' ');
+        const word = document.createElement('span');
+        word.className = 'word';
+        word.setAttribute('aria-hidden', 'true');
+        [...text].forEach(ch => {
+          const letter = document.createElement('span');
+          letter.className = 'char';
+          letter.textContent = ch;
+          word.append(letter);
+        });
+        parts.append(word);
+      });
+      child.replaceWith(parts);
+    });
+    split(title);
+    gsap.timeline({ defaults: { ease: 'power4.out' } })
+      .from('.hero .eyebrow', { opacity: 0, letterSpacing: '.6em', duration: 1.1 })
+      .from('.hero .char', { yPercent: 125, rotate: 6, duration: 1, stagger: .035 }, .15)
+      .fromTo('.hero h1 em', { backgroundSize: '0% 2px' }, { backgroundSize: '100% 2px', duration: .9, ease: 'power2.inOut' }, '-=.35')
+      .from('.hero .lede, .hero .actions', { y: 24, opacity: 0, duration: .8, stagger: .14 }, '-=.9');
     gsap.from('.hero__media img', { scale: 1.06, duration: 1.6, ease: 'power2.out' });
     gsap.utils.toArray('h2, .signature__line').filter(el => !el.closest('.footer')).forEach(el =>
       gsap.from(el, { y: 36, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
@@ -68,5 +95,6 @@
       gsap.fromTo(el.querySelector('img'), { scale: 1.08 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
     gsap.from('.menu li', { y: 24, opacity: 0, duration: .6, stagger: .08, scrollTrigger: { trigger: '.menu', start: 'top 80%', once: true } });
+    return () => { title.innerHTML = original; title.removeAttribute('aria-label'); };
   });
 })();
