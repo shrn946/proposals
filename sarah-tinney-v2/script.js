@@ -126,5 +126,74 @@
     if (ok) e.target.reset(); else input.focus();
   });
 
+  /* hover a title: its letters ripple and the cover appears beside the pointer (mouse and keyboard only) */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const peek = new Image();
+    peek.className = 'peek';
+    peek.alt = '';
+    document.body.append(peek);
+
+    const place = (x, y) => {
+      const w = peek.offsetWidth, h = peek.offsetHeight;
+      const left = x + 28 + w > innerWidth - 12 ? x - w - 28 : x + 28;
+      peek.style.left = Math.max(12, left) + 'px';
+      peek.style.top = Math.min(Math.max(12, y - h / 2), innerHeight - h - 12) + 'px';
+    };
+    const hide = () => peek.classList.remove('on');
+
+    // letters for the ripple; screen readers still get one unbroken title
+    const split = node => {
+      const text = node.textContent.trim();
+      const full = document.createElement('span');
+      full.className = 'sr';
+      full.textContent = text;
+      const shown = document.createElement('span');
+      shown.setAttribute('aria-hidden', 'true');
+      let i = 0;
+      text.split(' ').forEach((word, n) => {
+        const w = document.createElement('span');
+        w.className = 'w';
+        for (const ch of word) {
+          const c = document.createElement('span');
+          c.className = 'ch';
+          c.style.setProperty('--i', i++);
+          c.textContent = ch;
+          w.append(c);
+        }
+        if (n) shown.append(' ');
+        shown.append(w);
+      });
+      const box = document.createElement('span');
+      box.className = 'ripple';
+      box.append(full, shown);
+      node.replaceWith(box);
+    };
+
+    const targets = [
+      ...tabs.map(t => [t, t.getAttribute('aria-controls').slice(2) + '-cover']),
+      ...$$('.group li').map(li => [$('a', li), products[$('[data-add]', li).dataset.add].img])
+    ];
+    targets.forEach(([el, img]) => {
+      split(el.firstChild);
+      if (!img) return; // printables without a cover only ripple
+      const src = `assets/${img}.jpg`;
+      const show = (x, y) => {
+        if (peek.getAttribute('src') !== src) peek.src = src;
+        peek.classList.add('on');
+        peek.decode().then(() => place(x, y)).catch(hide);
+      };
+      el.addEventListener('pointerenter', e => show(e.clientX, e.clientY));
+      el.addEventListener('pointermove', e => place(e.clientX, e.clientY));
+      el.addEventListener('pointerleave', hide);
+      el.addEventListener('focus', () => {
+        if (!el.matches(':focus-visible')) return;
+        const r = el.firstElementChild.getBoundingClientRect();
+        show(r.right, r.top + r.height / 2);
+      });
+      el.addEventListener('blur', hide);
+    });
+    addEventListener('scroll', hide, { passive: true });
+  }
+
   render();
 })();

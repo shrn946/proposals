@@ -203,3 +203,14 @@ html:has(dialog[open]){overflow:hidden}
   .group li a{flex:1 0 100%}
   dl,.stories{grid-template-columns:minmax(0,1fr)}
 }
+
+/* hover: cover preview and letter ripple */
+.peek{position:fixed;z-index:40;width:clamp(160px,18vw,260px);pointer-events:none;opacity:0;visibility:hidden;rotate:-4deg;scale:.9;box-shadow:0 30px 50px -20px rgba(20,27,36,.6)}
+.peek.on{opacity:1;visibility:visible;rotate:3deg;scale:1}
+.w{display:inline-block;white-space:nowrap}
+.ch{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  .peek{transition:opacity .25s,visibility .25s,rotate .5s var(--ease),scale .5s var(--ease)}
+  .tabs button:is(:hover,:focus-visible) .ch,.group a:is(:hover,:focus-visible) .ch{animation:ripple .5s var(--ease);animation-delay:calc(var(--i) * 22ms)}
+  @keyframes ripple{40%{translate:0 -.18em;color:var(--red)}}
+}
