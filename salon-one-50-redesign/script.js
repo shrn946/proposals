@@ -55,6 +55,44 @@
     startX = null;
   });
 
+  // Buttons: the fill slides in from the side the mouse enters and leaves by the exit side
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.btn').forEach(button => {
+    const fill = document.createElement('span');
+    fill.className = 'btn__fill';
+    fill.setAttribute('aria-hidden', 'true');
+    button.prepend(fill);
+    const offset = e => {
+      const r = button.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      return Math.abs(x) > Math.abs(y)
+        ? `translate(${x > 0 ? 101 : -101}%, 0)`
+        : `translate(0, ${y > 0 ? 101 : -101}%)`;
+    };
+    const slide = (from, to) => {
+      if (from) {
+        fill.style.transition = 'none';
+        fill.style.transform = from;
+        fill.getBoundingClientRect();
+        fill.style.transition = '';
+      }
+      fill.style.transform = to;
+    };
+    const enter = from => {
+      button.classList.add('is-filled');
+      slide(still.matches ? null : from, 'translate(0, 0)');
+    };
+    const leave = to => {
+      button.classList.remove('is-filled');
+      slide(null, to);
+    };
+    button.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') enter(offset(e)); });
+    button.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') leave(offset(e)); });
+    button.addEventListener('focus', () => { if (button.matches(':focus-visible')) enter('translate(0, 101%)'); });
+    button.addEventListener('blur', () => leave('translate(0, 101%)'));
+  });
+
   // Motion (the page is complete without it)
   if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
