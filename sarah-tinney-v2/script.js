@@ -197,3 +197,30 @@
 
   render();
 })();
+
+// Headline: letters bounce in a repeating wave
+(() => {
+  const title = document.querySelector('.cover h1');
+  if (!title || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  title.setAttribute('aria-label', title.textContent);
+  let i = 0;
+  const split = node => [...node.childNodes].forEach(child => {
+    if (child.nodeType !== 3) { child.setAttribute('aria-hidden', 'true'); return split(child); }
+    const parts = document.createDocumentFragment();
+    child.textContent.split(/(\s+)/).filter(Boolean).forEach(text => {
+      if (!text.trim()) return parts.append(' ');
+      const word = document.createElement('span');
+      word.className = 'hop-word';
+      [...text].forEach(ch => {
+        const letter = document.createElement('span');
+        letter.className = 'hop';
+        letter.style.setProperty('--n', i++);
+        letter.textContent = ch;
+        word.append(letter);
+      });
+      parts.append(word);
+    });
+    child.replaceWith(parts);
+  });
+  split(title);
+})();
