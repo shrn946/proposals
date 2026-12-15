@@ -1,4 +1,4 @@
-:root{--bg:#f6f2ea;--ink:#16171a;--dark:#101114;--gold:#b8985a;--mut:#6c6a64;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--pad:clamp(20px,5vw,72px)}
+:root{--bg:#e9eaea;--ink:#16171a;--dark:#101114;--gold:#b8985a;--mut:#6c6a64;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif;--pad:clamp(20px,5vw,72px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font:400 16px/1.65 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
